@@ -1,0 +1,12 @@
+# Track code only
+*
+!*/
+!.gitignore
+!README.md
+!requirements.txt
+!qstruct/*.py
+!config/example.toml
+!examples/*.py
+!tests/*.py
+!docs/overview.png
+__pycache__/

@@ -1,0 +1,32 @@
+# Template. Copy it, keep the copy outside version control, and fill in your own study.
+# Relative paths are resolved from the folder that holds this file.
+
+[paths]
+items = "../demo/items"          # <INST>_items.csv (item_id) and <INST>_clean.csv (items + country)
+measures = "../demo/measures"    # S_<measure>_<INST>.npy, item x item
+respondents = "../demo/respondents"  # <model>_<INST>.jsonl, one {"id", "answers"} object per line
+output = "../demo/output"
+
+[study]
+instruments = ["DEMO_A", "DEMO_B"]
+text_measures = ["text1", "text2", "text3", "text4"]
+key = "key"                      # fixed predictor; used only where the file exists
+min_n = 300                      # eligible respondents per country
+subsample = 300                  # m
+draws = 10                       # B
+pool_cap = 60000                 # respondents in an other-country reference
+seed = 0
+
+[measurement_error]
+n_sims = 1000
+error_correlations = [0.0, 0.30, 0.60]
+no_key_check_at = 0.30
+seed = 0
+
+[components]                     # K per instrument
+DEMO_A = 3
+DEMO_B = 2
+
+[alignment]
+models = ["demo-model"]
+best_of = ["demo-model"]         # models compared by component congruence
